@@ -1,6 +1,8 @@
 ## Simulation-of-an-electronic-differential-of-an-electric-vehicle
 Modeling and simulation of an electronic differential for a lightweight EV using Ackermann steering. Compares DC motor and PMSM-based in-wheel architectures with advanced control (FOC, SVPWM) to evaluate vehicle stability and traction.
 
+<img src="docs/electronic_differential.png" alt="Simulink model, steering angle and the speed of each rear wheel" width="750">
+
 ### Περιγραφή προσομοιώσεων (Simulation description)
 Περικειμένου να προσδιορισθεί το σύστημα του ηλεκτρονικού διαφορικού (electronic differential
 system) του ηλεκτρικού οχήματος κάθε μοντέλου, το οποίο εξοπλίζεται με δύο ηλεκτροκινητήρες στους
