@@ -1,7 +1,53 @@
-## Simulation-of-an-electronic-differential-of-an-electric-vehicle
-Modeling and simulation of an electronic differential for a lightweight EV using Ackermann steering. Compares DC motor and PMSM-based in-wheel architectures with advanced control (FOC, SVPWM) to evaluate vehicle stability and traction.
+# Electronic Differential for an Electric Vehicle
+
+Simulation of a light electric car with two motors, one for each rear wheel. In a turn, the outer wheel has to turn faster than the inner one. A normal car does this with a mechanical differential. Here the software sets the speed of each motor instead.
+
+Master's thesis in Mechanical Engineering, NTUA. MATLAB/Simulink (R2022a).
 
 <img src="docs/electronic_differential.png" alt="Simulink model, steering angle and the speed of each rear wheel" width="750">
+
+## How it works
+
+1. The driver gives a speed and a steering angle.
+2. The Ackermann-Jeantaud steering model turns them into a target speed for each rear wheel.
+3. Each motor has its own controller that follows its target speed.
+
+## The two models
+
+| Model | Motors | Control |
+|---|---|---|
+| 1 | Two brushed DC motors | Voltage control with PID |
+| 2 | Two permanent magnet synchronous motors (PMSM) | Field-oriented control (FOC) with SVPWM |
+
+## The five scenarios
+
+Each simulation lasts 20 seconds. The car starts from zero and reaches its speed after 5.33 seconds.
+
+| Scenario | Road | Speed |
+|---|---|---|
+| 1 | Straight | 80 km/h |
+| 2 | Straight, uphill | 60 km/h |
+| 3 | Right turn (15° steering) | 80 km/h |
+| 4 | Left turn (15° steering) | 80 km/h |
+| 5 | Left and right turns, 2% uphill | 80 km/h |
+
+The results show good stability in all of them: on straight and curved roads, at constant speed and while accelerating, on flat and uphill roads.
+
+## Run it
+
+You need MATLAB with Simulink and Simscape Electrical.
+
+1. Open `code/EDS_Script_Model_01.m` (DC motors) or `code/EDS_Script_Model_02.m` (PMSM).
+2. Choose a scenario from 1 to 5 in the line `senario = ...`.
+3. Run the script to load the values, then run the Simulink model with the same number.
+
+## Documents (in Greek)
+
+- [Thesis](docs/Master_Thesis_Electronic_Differential_Panagiotis_Sarikas_2023.pdf), with an English abstract
+- [Presentation](<docs/Master Thesis Presentation Panagiotis Sarikas.pdf>)
+
+<details>
+<summary>Περιγραφή προσομοιώσεων στα ελληνικά (simulation description in Greek)</summary>
 
 ### Περιγραφή προσομοιώσεων (Simulation description)
 Περικειμένου να προσδιορισθεί το σύστημα του ηλεκτρονικού διαφορικού (electronic differential
@@ -78,3 +124,5 @@ MATLAB [3], [5]. Κάθε προσομοίωση για να διεξαχθεί,
 δρόμο με σταθερή ταχύτητα, μέχρι και την χρονική στιγμή 𝑡 = 20 𝑠𝑒𝑐, όπου τερματίζεται η
 προσομοίωση του μοντέλου. Καθ’ όλη τη διάρκεια, το όχημα κινείται σε δρόμο που εμφανίζει σταθερή
 ανωφέρεια και ίση με 𝑎 = 2%, οπότε η βαρυτική δύναμη επηρεάζει τα φορτία που δέχεται πλέον αυτό.
+
+</details>
